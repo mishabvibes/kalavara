@@ -9,3 +9,4 @@ run ubuntu:24.04 "kalavara_${v}_amd64.deb" ubuntu & run debian:13 "kalavara_${v}
 run fedora:latest "kalavara-$v-1.x86_64.rpm" fedora & run opensuse/tumbleweed "kalavara-$v-1.x86_64.rpm" opensuse &
 run archlinux:base-devel "kalavara-$v-1-x86_64.pkg.tar.zst" arch & sd deb & sd appimage &
 wait; grep -H "^exit" build/test-*.log
+[ -z "$(grep -L "^exit 0" build/test-*.log)" ]     # fails if any test did

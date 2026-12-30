@@ -1,0 +1,66 @@
+# Builds every package, tests each one in clean containers, then publishes the release.
+# Runs for tags like v0.1.0. Started by hand it builds and tests only.
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m venv .venv && packaging/build.sh all
+      - uses: actions/upload-artifact@v7
+        with: {name: dist, path: dist, retention-days: 7}
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: dist, path: dist}
+      - run: chmod +x dist/*.AppImage; sudo modprobe fuse || true; tests/packages.sh
+      - if: always()
+        run: tail -n 40 build/test-*.log
+  test-arm:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: 'debian:13', file: 'kalavara_*_arm64.deb'}
+          - {image: 'fedora:latest', file: 'kalavara-*.aarch64.rpm'}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: dist, path: dist}
+      - run: |
+          mkdir -p build/shots
+          f=$(basename dist/${{ matrix.file }})
+          docker run --rm --device /dev/fuse --cap-add SYS_ADMIN --security-opt apparmor=unconfined -v "$PWD/dist:/dist:ro" -v "$PWD/tests:/tests:ro" \
+            -v "$PWD/build/shots:/shots" ${{ matrix.image }} bash /tests/distro.sh "$f" arm
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, test, test-arm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: {name: dist, path: dist}
+      - run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "Kalavara ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
