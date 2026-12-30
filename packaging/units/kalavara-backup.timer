@@ -1,0 +1,9 @@
+[Unit]
+Description=Hourly Kalavara folder backup
+
+[Timer]
+OnStartupSec=10min
+OnUnitInactiveSec=1h
+
+[Install]
+WantedBy=timers.target

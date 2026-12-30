@@ -1,0 +1,18 @@
+[Unit]
+Description=Kalavara drive %i
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=all
+KillMode=mixed
+ExecStart=@BIN@ _mount %i
+WorkingDirectory=/
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=3600
+TimeoutStopSec=60
+SuccessExitStatus=143
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Kalavara Telegram storage
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=all
+KillMode=mixed
+ExecStart=@BIN@ _bridge
+WorkingDirectory=/
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=10
+TimeoutStartSec=3600
+TimeoutStopSec=90

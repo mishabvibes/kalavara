@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mishabvibes.Kalavara</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Kalavara</name>
+  <summary>Use cloud storage like an external drive</summary>
+  <developer id="io.github.mishabvibes"><name>Mishab NK</name></developer>
+  <description><p>Connect Telegram, Google Drive, OneDrive, Dropbox, Oracle Cloud or S3 storage and use it in the file manager like an external disk, with optional encryption, folder backup, trash and search.</p></description>
+  <launchable type="desktop-id">io.github.mishabvibes.Kalavara.desktop</launchable>
+  <url type="homepage">https://github.com/mishabvibes/kalavara</url>
+  <url type="bugtracker">https://github.com/mishabvibes/kalavara/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.1.0" date="2026-12-30"/></releases>
+</component>

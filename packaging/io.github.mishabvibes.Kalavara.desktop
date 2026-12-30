@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kalavara
+Comment=Use cloud storage like an external drive
+Exec=kalavara
+Icon=io.github.mishabvibes.Kalavara
+Categories=Utility;FileTools;GTK;
+Keywords=cloud;drive;telegram;backup;storage;
+StartupNotify=true
