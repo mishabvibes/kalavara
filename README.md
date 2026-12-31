@@ -20,7 +20,7 @@ Run the command in the folder where you downloaded it.
 | Arch, Manjaro, EndeavourOS | `.pkg.tar.zst` | `sudo pacman -U ./kalavara-0.1.0-1-x86_64.pkg.tar.zst` |
 | Other 64-bit PCs | `.AppImage` | `chmod +x Kalavara-*.AppImage`, then open it |
 
-For ARM computers there are `arm64.deb` and `aarch64.rpm` files. They are built the same way but have not been run on real ARM hardware.
+For ARM computers there are `arm64.deb` and `aarch64.rpm` files. They pass the same install, window and drive tests in Debian and Fedora containers on an ARM server, but have not been tried on an ARM laptop or a Raspberry Pi.
 The AppImage needs systemd and `fuse3`, which most desktops already have. Keep it in one place, because the
 background services start it from there. If you move it, open it once so they are updated.
 To check a download, run `sha256sum -c --ignore-missing SHA256SUMS`.
